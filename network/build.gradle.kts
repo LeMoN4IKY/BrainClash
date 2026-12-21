@@ -33,4 +33,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+
+    // для okhttp
+    implementation(libs.squareup.okhttp)
+    implementation(libs.squareup.logging.interceptor)
 }

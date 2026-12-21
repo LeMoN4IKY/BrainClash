@@ -1,5 +1,8 @@
 package com.example.network
 
+import okhttp3.OkHttp
+import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -25,11 +28,19 @@ interface INetworkClient{
  * Реализация сетевого клиента на базе Retrofit с безопасным вызовом запросов
  * Дата создания: 09-12-2026
  */
-class RetrofitNetworkClient(baseUrl: String = "http//example.com/"): INetworkClient{
+class RetrofitNetworkClient(baseUrl: String = "https://example.com/"): INetworkClient{
 
+    private val logging = HttpLoggingInterceptor().apply{
+        level = HttpLoggingInterceptor.Level.BASIC
+    }
+
+    private val client = OkHttpClient.Builder()
+        .addInterceptor(logging)
+        .build()
     private val api: ApiService by lazy {
         Retrofit.Builder()
             .baseUrl(baseUrl)
+            .client(client)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ApiService::class.java)

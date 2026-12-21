@@ -34,7 +34,7 @@ interface ApiService{
     @GET("combats/{id}")
     suspend fun getCombatInfo(@Path("id") id: Int): Response<CombatDto>
 
-    @POST("combats/{id}/join}")
+    @POST("combats/{id}/join")
     suspend fun joinCombat(@Path("id") id: Int): Response<CombatDto>
 
     @GET("users/{id}/statistics")

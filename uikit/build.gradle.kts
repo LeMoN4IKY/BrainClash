@@ -36,6 +36,15 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended:1.7.8")
 
 
+    //для превью
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+
+
+
+
+
+
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.ui.tooling.preview.android)
